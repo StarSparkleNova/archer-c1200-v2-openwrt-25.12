@@ -1,0 +1,176 @@
+diff -Nu a/arch/arm/boot/dts/broadcom/Makefile b/arch/arm/boot/dts/broadcom/Makefile
+--- a/arch/arm/boot/dts/broadcom/Makefile	2026-10-27 20:52:07.656717003 +0100
++++ b/arch/arm/boot/dts/broadcom/Makefile	2026-10-27 20:52:07.660763796 +0100
+@@ -98,6 +98,7 @@
+ 	bcm47189-luxul-xap-1440.dtb \
+ 	bcm47189-luxul-xap-810.dtb \
+ 	bcm47189-tenda-ac9.dtb \
++	bcm47189-tplink-archer-c1200-v2.dtb \
+ 	bcm947189acdbmr.dtb
+ dtb-$(CONFIG_ARCH_BCM_CYGNUS) += \
+ 	bcm911360_entphn.dtb \
+diff -Nu a/arch/arm/boot/dts/broadcom/bcm47189-tplink-archer-c1200-v2.dts b/arch/arm/boot/dts/broadcom/bcm47189-tplink-archer-c1200-v2.dts
+--- a/arch/arm/boot/dts/broadcom/bcm47189-tplink-archer-c1200-v2.dts	1970-01-01 01:00:00.000000000 +0100
++++ b/arch/arm/boot/dts/broadcom/bcm47189-tplink-archer-c1200-v2.dts	2026-10-27 20:52:07.660763796 +0100
+@@ -0,0 +1,161 @@
++// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
++/*
++ * TP-Link Archer C1200 v2 (BCM47189). Based on bcm47189-tenda-ac9.dts.
++ * GPIOs from the stock kernel config / NVRAM: LEDs and buttons on chipcommon.
++ * Flash 0xF00000-0xFEFFFF holds TP-Link data (MAC, partition table, calibration);
++ * bcm47xxpart keeps it read-only for this board.
++ */
++
++/dts-v1/;
++
++#include "bcm53573.dtsi"
++
++/ {
++	compatible = "tplink,archer-c1200-v2", "brcm,bcm47189", "brcm,bcm53573";
++	model = "TP-Link Archer C1200 v2";
++
++	chosen {
++		bootargs = "console=ttyS0,115200 earlycon";
++	};
++
++	memory@0 {
++		device_type = "memory";
++		reg = <0x00000000 0x08000000>;
++	};
++
++	leds {
++		compatible = "gpio-leds";
++
++		led-status {
++			label = "blue:status";
++			gpios = <&chipcommon 1 GPIO_ACTIVE_HIGH>;
++			linux,default-trigger = "default-on";
++		};
++
++		led-lan1 {
++			label = "blue:lan1";
++			gpios = <&chipcommon 15 GPIO_ACTIVE_HIGH>;
++			default-state = "off";
++		};
++
++		led-lan2 {
++			label = "blue:lan2";
++			gpios = <&chipcommon 13 GPIO_ACTIVE_HIGH>;
++			default-state = "off";
++		};
++
++		led-lan3 {
++			label = "blue:lan3";
++			gpios = <&chipcommon 8 GPIO_ACTIVE_HIGH>;
++			default-state = "off";
++		};
++
++		led-lan4 {
++			label = "blue:lan4";
++			gpios = <&chipcommon 6 GPIO_ACTIVE_HIGH>;
++			default-state = "off";
++		};
++
++		led-usb {
++			label = "blue:usb_1";
++			gpios = <&chipcommon 12 GPIO_ACTIVE_HIGH>;
++			default-state = "off";
++		};
++
++		led-wps {
++			label = "blue:wps";
++			gpios = <&chipcommon 10 GPIO_ACTIVE_HIGH>;
++			default-state = "off";
++		};
++
++		led-wan {
++			label = "blue:wan";
++			gpios = <&chipcommon 3 GPIO_ACTIVE_HIGH>;
++			default-state = "off";
++		};
++
++		led-wan-orange {
++			label = "orange:wan";
++			gpios = <&chipcommon 4 GPIO_ACTIVE_HIGH>;
++			default-state = "off";
++		};
++
++		led-wlan2g {
++			label = "blue:wlan_2g";
++			gpios = <&chipcommon 5 GPIO_ACTIVE_HIGH>;
++			default-state = "off";
++		};
++
++		led-wlan5g {
++			label = "blue:wlan_5g";
++			gpios = <&chipcommon 11 GPIO_ACTIVE_HIGH>;
++			default-state = "off";
++		};
++	};
++
++	gpio-keys {
++		compatible = "gpio-keys";
++
++		button-restart {
++			label = "Reset";
++			linux,code = <KEY_RESTART>;
++			gpios = <&chipcommon 7 GPIO_ACTIVE_LOW>;
++		};
++
++		button-wps {
++			label = "WPS";
++			linux,code = <KEY_WPS_BUTTON>;
++			gpios = <&chipcommon 9 GPIO_ACTIVE_LOW>;
++		};
++	};
++};
++
++&pcie0 {
++	ranges = <0x00000000 0 0 0 0 0x00100000>;
++	#address-cells = <3>;
++	#size-cells = <2>;
++
++	bridge@0,0,0 {
++		reg = <0x0000 0 0 0 0>;
++		ranges = <0x00000000 0 0 0 0 0 0 0x00100000>;
++		#address-cells = <3>;
++		#size-cells = <2>;
++
++		wifi@0,1,0 {
++			reg = <0x0000 0 0 0 0>;
++			ranges = <0x00000000 0 0 0 0x00100000>;
++			#address-cells = <1>;
++			#size-cells = <1>;
++		};
++	};
++};
++
++&switch {
++	status = "okay";
++
++	ports {
++		port@0 {
++			label = "wan";
++		};
++
++		port@1 {
++			label = "lan1";
++		};
++
++		port@2 {
++			label = "lan2";
++		};
++
++		port@3 {
++			label = "lan3";
++		};
++
++		port@4 {
++			label = "lan4";
++		};
++
++		port@8 {
++			label = "cpu";
++		};
++	};
++};

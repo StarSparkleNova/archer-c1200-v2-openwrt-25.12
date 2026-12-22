@@ -1,0 +1,23 @@
+diff --git a/target/linux/bcm53xx/base-files/etc/board.d/01_leds b/target/linux/bcm53xx/base-files/etc/board.d/01_leds
+index 6f92924..60a87ed 100644
+--- a/target/linux/bcm53xx/base-files/etc/board.d/01_leds
++++ b/target/linux/bcm53xx/base-files/etc/board.d/01_leds
+@@ -20,6 +20,18 @@ netgear,r8000)
+ 	ucidef_set_led_usbport "usb2" "USB 2.0" "bcm53xx:white:usb2" "usb1-port2" "usb2-port2"
+ 	ucidef_set_led_usbport "usb3" "USB 3.0" "bcm53xx:white:usb3" "usb1-port1" "usb2-port1" "usb4-port1"
+ 	;;
++tplink,archer-c1200-v2)
++	ucidef_set_led_default "status" "Status" "blue:status" 1
++	ucidef_set_led_netdev "wan" "WAN" "blue:wan" "wan"
++	ucidef_set_led_netdev "wan_orange" "WAN 100M" "orange:wan" "wan"
++	ucidef_set_led_netdev "lan1" "LAN 1" "blue:lan1" "lan1"
++	ucidef_set_led_netdev "lan2" "LAN 2" "blue:lan2" "lan2"
++	ucidef_set_led_netdev "lan3" "LAN 3" "blue:lan3" "lan3"
++	ucidef_set_led_netdev "lan4" "LAN 4" "blue:lan4" "lan4"
++	ucidef_set_led_usbport "usb" "USB" "blue:usb_1" "usb1-port1" "usb2-port1"
++	ucidef_set_led_netdev "wlan2g" "WLAN 2.4 GHz" "blue:wlan_2g" "eth3"
++	ucidef_set_led_netdev "wlan5g" "WLAN 5 GHz" "blue:wlan_5g" "eth2"
++	;;
+ esac
+ 
+ board_config_flush

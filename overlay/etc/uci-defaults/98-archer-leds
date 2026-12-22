@@ -1,0 +1,86 @@
+#!/bin/sh
+# Configure the Archer C1200 v2 front-panel LEDs (also works when a
+# sysupgrade keeps an older /etc/config/system without LED sections).
+
+uci -q batch <<'EOF'
+delete system.led_status
+delete system.led_wan
+delete system.led_wan_orange
+delete system.led_lan1
+delete system.led_lan2
+delete system.led_lan3
+delete system.led_lan4
+delete system.led_usb
+delete system.led_wlan2g
+delete system.led_wlan5g
+
+set system.led_status=led
+set system.led_status.name='Status'
+set system.led_status.sysfs='blue:status'
+set system.led_status.trigger='default-on'
+
+set system.led_wan=led
+set system.led_wan.name='WAN'
+set system.led_wan.sysfs='blue:wan'
+set system.led_wan.trigger='netdev'
+set system.led_wan.dev='wan'
+set system.led_wan.mode='link tx rx'
+
+set system.led_wan_orange=led
+set system.led_wan_orange.name='WAN 100M'
+set system.led_wan_orange.sysfs='orange:wan'
+set system.led_wan_orange.trigger='netdev'
+set system.led_wan_orange.dev='wan'
+set system.led_wan_orange.mode='link tx rx'
+
+set system.led_lan1=led
+set system.led_lan1.name='LAN 1'
+set system.led_lan1.sysfs='blue:lan1'
+set system.led_lan1.trigger='netdev'
+set system.led_lan1.dev='lan1'
+set system.led_lan1.mode='link tx rx'
+
+set system.led_lan2=led
+set system.led_lan2.name='LAN 2'
+set system.led_lan2.sysfs='blue:lan2'
+set system.led_lan2.trigger='netdev'
+set system.led_lan2.dev='lan2'
+set system.led_lan2.mode='link tx rx'
+
+set system.led_lan3=led
+set system.led_lan3.name='LAN 3'
+set system.led_lan3.sysfs='blue:lan3'
+set system.led_lan3.trigger='netdev'
+set system.led_lan3.dev='lan3'
+set system.led_lan3.mode='link tx rx'
+
+set system.led_lan4=led
+set system.led_lan4.name='LAN 4'
+set system.led_lan4.sysfs='blue:lan4'
+set system.led_lan4.trigger='netdev'
+set system.led_lan4.dev='lan4'
+set system.led_lan4.mode='link tx rx'
+
+set system.led_usb=led
+set system.led_usb.name='USB'
+set system.led_usb.sysfs='blue:usb_1'
+set system.led_usb.trigger='usbport'
+
+set system.led_wlan2g=led
+set system.led_wlan2g.name='WLAN 2.4 GHz'
+set system.led_wlan2g.sysfs='blue:wlan_2g'
+set system.led_wlan2g.trigger='netdev'
+set system.led_wlan2g.dev='eth3'
+set system.led_wlan2g.mode='link tx rx'
+
+set system.led_wlan5g=led
+set system.led_wlan5g.name='WLAN 5 GHz'
+set system.led_wlan5g.sysfs='blue:wlan_5g'
+set system.led_wlan5g.trigger='netdev'
+set system.led_wlan5g.dev='eth2'
+set system.led_wlan5g.mode='link tx rx'
+EOF
+uci add_list system.led_usb.port='usb1-port1'
+uci add_list system.led_usb.port='usb2-port1'
+uci commit system
+exit 0

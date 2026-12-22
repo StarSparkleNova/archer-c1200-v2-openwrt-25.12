@@ -1,0 +1,7 @@
+# Put your custom commands here that should be executed once
+# the system init finished. By default this file does nothing.
+
+# Clear the wl boot-loop guard marker after the box has stayed up 150 s
+( sleep 150; rm -f /etc/wl-boot-pending; sync ) &
+
+exit 0
